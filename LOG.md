@@ -38,10 +38,10 @@ Mỗi quyết định một gạch đầu dòng, ghi kèm nguồn trong ngoặc 
 
 ## 3. Duyệt spec
 
-- Tên tệp spec: ...
-- `node check.mjs spec <tệp spec>` lần đầu (bản agent viết): ...
-- Điều đã sửa khi duyệt (nhờ agent sửa hay tự sửa tay, sửa gì): ...
-- `node check.mjs spec <tệp spec>` sau khi sửa: ...
+- Tên tệp spec: `docs/specs/task-search-filter.md`
+- `node check.mjs spec <tệp spec>` lần đầu (bản agent viết): Kết quả: 7/7 mục đạt (21 tiêu chí, đủ 7/7 loại trường hợp biên).
+- Điều đã sửa khi duyệt (nhờ agent sửa hay tự sửa tay, sửa gì): Tự đối chiếu toàn bộ với `requester-notes.md` và đếm tay kết quả từng tiêu chí trên `data/tasks.json` (#1–#6); xác nhận đủ 7 loại trường hợp biên, đúng mã lỗi `400 INVALID_QUERY`, và đúng phạm vi chị Linh chốt (loại việc `due_date: null` khi lọc theo hạn, chưa làm sắp xếp/phân trang/tìm theo tên người phụ trách).
+- `node check.mjs spec <tệp spec>` sau khi sửa: Kết quả: 7/7 mục đạt.
 
 ## 4. Lập plan
 
