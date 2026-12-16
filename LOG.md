@@ -2,8 +2,8 @@
 
 Mức AI: AI-2 khi làm việc với agent (hỏi đáp, lập plan); AI-0 khi duyệt spec và plan.
 
-- Họ tên: Sinh viên AIDD
-- Lớp: AIDD Session 08
+- Họ tên: Tô Anh Tuấn
+- Lớp: CNTT2
 - Bản Antigravity (ghi như IDE hiển thị ở mục thông tin phiên bản; không thấy thì ghi "không thấy"): Antigravity IDE (mô hình Gemini 4 Neon Medium)
 - Preset quyền đang dùng (Request Review, Auto hoặc Turbo): Request Review
 - Ngày làm: 2026-12-16
@@ -13,7 +13,7 @@ Mức AI: AI-2 khi làm việc với agent (hỏi đáp, lập plan); AI-0 khi d
 Mỗi lượt agent nhắn một dòng. Cột 2 chép nguyên văn câu hỏi của agent (câu có dấu hỏi) hoặc tóm tắt điều agent đề xuất, trình bày lại. Cột 3 ghi một trong năm loại: Câu mở, Lựa chọn, Cách làm, Trình bày lại, Khác (lời của agent không thuộc bốn loại đầu, ví dụ báo đã ghi spec). Cột 4 chép câu các bạn đã gửi. Cột 5 ghi một trong bốn nguồn: Lời chị Linh, Lời Hà (chép từ `requester-notes.md`), Mình quyết (kèm lý do ngắn), Đồng ý đề xuất.
 
 | Lượt | Agent hỏi hoặc đề xuất | Loại | Mình trả lời | Nguồn câu trả lời |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | 1 | Đọc AGENTS.md, docs/api.md, src/routes/tasks.js, src/utils/input.js, src/utils/date.js, data/tasks.json. Hỏi: "Chị Linh và Hà cần tìm kiếm và lọc trên GET /tasks để phục vụ màn hình hay tình huống sử dụng nào?" | Câu mở | "Hà: App sắp có màn hình 'Việc của nhóm' với một ô tìm việc và mấy nút lọc. Mình chỉ gọi API theo bảng trong docs/api.md, tên tham số các bạn đặt, nhớ ghi vào bảng đó. Chị Linh: Sáng thứ Hai chị họp nhóm, chị cần xem việc của từng người có hạn trong tuần đó." | Lời Hà |
 | 2 | Hỏi: "Ô tìm kiếm nên tìm trên trường nào (chỉ title hay cả tên người phụ trách), và cần xử lý chữ hoa/thường, tiếng Việt không dấu, khoảng trắng thừa thế nào? Đề xuất: tìm theo title, không phân biệt hoa thường, bỏ dấu tiếng Việt, gom khoảng trắng thừa." | Lựa chọn | "Hà: Ô tìm là tìm theo tên việc, gõ một phần tên là phải ra. Người dùng gõ trên điện thoại nên hay gõ không dấu ('dang nhap'), có lúc để Caps Lock, có lúc thừa dấu cách ở đầu, ở cuối hay giữa hai chữ. Chị Linh: Ô tìm chỉ tìm trong tên việc thôi. Tìm theo tên người phụ trách thì để lần sau." | Lời chị Linh |
 | 3 | Hỏi: "Cần lọc theo những tiêu chí nào, khi bật nhiều bộ lọc cùng lúc thì kết hợp kiểu AND hay OR, và việc chưa có hạn (due_date: null) xử lý sao khi lọc theo hạn?" | Lựa chọn | "Hà: Nút lọc gồm: theo người phụ trách (app có sẵn số của từng thành viên), xong hay chưa xong (cái này API đã có rồi), và theo hạn 'từ ngày ... đến ngày ...'. Người dùng hay bật nhiều nút cùng lúc, kết quả phải thỏa hết các nút đang bật. Chị Linh: Việc chưa đặt hạn thì không tính là việc có hạn trong tuần." | Lời Hà |
@@ -52,6 +52,6 @@ Mỗi quyết định một gạch đầu dòng, ghi kèm nguồn trong ngoặc 
 ## 5. Số liệu
 
 | Phần | Lượt gửi cho agent | Lần từ chối xin quyền | Agent có sửa src/ hay test/ không |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Brainstorm | 8 | 0 | Không |
 | Plan | 1 | 0 | Không |
